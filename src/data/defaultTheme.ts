@@ -1,0 +1,44 @@
+
+import type { ThemeSettings } from "@/types/theme";
+
+export const defaultTheme: ThemeSettings = {
+  general: {
+    storeName: "Maison",
+    primaryColor: "#252525",
+    secondaryColor: "#F5F1EA",
+    font: "Arial",
+  },
+
+  header: {
+    logoUrl: "",
+    navigationItems: [
+      { label: "Home", url: "/" },
+      { label: "Shop", url: "/shop" },
+      { label: "About", url: "/about" },
+    ],
+    announceBarEnabled: true,
+    announceBarText: "Free shipping on orders over $100",
+  },
+
+  hero: {
+    enabled: true,
+    heading: "Discover Your Style",
+    subheading: "Explore timeless pieces made for everyday living.",
+    backgroundImageUrl: "",
+    buttonText: "Shop Now",
+    buttonUrl: "/shop",
+  },
+
+  featuredProducts: {
+    enabled: true,
+    heading: "Featured Products",
+    productsToShow: 4,
+    selectedProductIds: [],
+  },
+
+  footer: {
+    description: "Thoughtfully selected pieces for your everyday life.",
+    socialLinks: [],
+    copyrightText: "© 2026 Maison. All rights reserved.",
+  },
+};

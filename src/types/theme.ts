@@ -44,7 +44,7 @@ export interface Product {
 export interface FeaturedProductsSettings {
   enabled: boolean;
   heading: string;
-  ProductToShow: number;
+  productsToShow: number;
   selectedProductIds: string [];
 }
 
@@ -58,7 +58,7 @@ export interface SocialLinks {
 }
 
 
-export interface FooterSettigs {
+export interface FooterSettings {
   description: string;
   socialLinks : SocialLinks[];
   copyrightText: string;
@@ -71,5 +71,5 @@ export interface ThemeSettings {
   hero: HeroSettings;
   general: GeneralSettings;
   featuredProducts: FeaturedProductsSettings;
-  footer: FooterSettigs;
+  footer: FooterSettings;
 }
