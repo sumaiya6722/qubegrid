@@ -20,7 +20,7 @@ const tabs: EditorTab[] = [
   "Footer",
 ];
 
-export default function EditorTabs({activeTab,onTabChange,}: EditorTabsProps) {
+export default function EditorTabs({activeTab,onTabChange}: EditorTabsProps) {
   return (
     <div className="flex flex-wrap gap-2 border-b border-gray-200 pb-4">
       {tabs.map((tab) => (

@@ -1,26 +1,54 @@
-
 "use client";
 
 import { useState } from "react";
-import EditorTabs, { EditorTab } from "./EditorTabs";
+
+import EditorTabs, { type EditorTab } from "./EditorTabs";
+import GeneralSettings from "./GeneralSettings";
 import PreviewPanel from "../preview/PreviewPanel";
+import HeaderSettings from "./HeaderSettings";
+
+import { defaultTheme } from "@/data/defaultTheme";
+import type { ThemeSettings, GeneralSettings as GeneralSettingsType, HeaderSettings as HeaderSettingsType } from "@/types/theme";
+
+
+
+
+
 
 export default function EditorDashboard() {
 
+  // Main theme state
+  const [theme, setTheme] = useState<ThemeSettings>(defaultTheme);
+
+  // Active editor tab
   const [activeTab, setActiveTab] = useState<EditorTab>("General");
 
+  // Preview mode
   const [previewMode, setPreviewMode] = useState<"desktop" | "mobile">("desktop");
+
+  // Update General Settings
+  const handleGeneralUpdate = (updatedSettings: GeneralSettingsType) => {
+    setTheme((previousTheme) => ({
+      ...previousTheme,
+      general: updatedSettings,
+    }));
+  };
+
+  const handleHeaderUpdate = (updatedSettings: HeaderSettingsType) => {
+    setTheme((previousTheme) => ({
+      ...previousTheme,
+      header: updatedSettings,
+    }))
+  }
 
   return (
     <main className="min-h-screen bg-gray-50">
 
-      {/* Top Navbar */}
+      {/* Navbar */}
       <header className="flex h-16 items-center justify-between border-b border-gray-200 bg-white px-6">
-        <div>
-          <h1 className="text-xl font-bold text-gray-900">
-           QubeGrid
-          </h1>
-        </div>
+        <h1 className="text-xl font-bold text-gray-900">
+          QubeGrid
+        </h1>
 
         <div className="flex items-center gap-3">
           <span className="text-sm text-gray-500">
@@ -33,10 +61,10 @@ export default function EditorDashboard() {
         </div>
       </header>
 
-      {/* Dashboard Content */}
+      {/* Dashboard */}
       <div className="grid grid-cols-1 gap-6 p-6 lg:grid-cols-[420px_1fr]">
 
-        {/* Left Editor Panel */}
+        {/* Editor */}
         <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
 
           <h2 className="mb-2 text-lg font-semibold text-gray-900">
@@ -52,22 +80,39 @@ export default function EditorDashboard() {
             onTabChange={setActiveTab}
           />
 
-          <div className="py-6">
-            <h3 className="font-semibold text-gray-800">
-              {activeTab} Settings
-            </h3>
+          <div>
+            {activeTab === "General" && (
+              <GeneralSettings
+                settings={theme.general}
+                onUpdate={handleGeneralUpdate}
+              />
+            )}
 
-            <p className="mt-2 text-sm text-gray-500">
-              Customization options will appear here.
-            </p>
+            {activeTab === 'Header' && (
+              <HeaderSettings
+              settings={theme.header}
+              onUpdate={handleHeaderUpdate}></HeaderSettings>
+            )}
+
+            {activeTab !== "General" && (
+              <div className="py-6">
+                <h3 className="font-semibold text-gray-800">
+                  {activeTab} Settings
+                </h3>
+                <p className="mt-2 text-sm text-gray-500">
+                  We`ll build this section next.
+                </p>
+              </div>
+            )}
           </div>
 
         </section>
 
-        {/* Right Preview Panel */}
+        {/* Preview */}
         <PreviewPanel
           previewMode={previewMode}
           onPreviewModeChange={setPreviewMode}
+          theme={theme}
         />
 
       </div>

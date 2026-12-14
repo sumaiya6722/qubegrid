@@ -1,4 +1,3 @@
-
 "use client";
 
 import type { GeneralSettings as GeneralSettingsType } from "@/types/theme";
@@ -8,10 +7,11 @@ interface GeneralSettingsProps {
   onUpdate: (updatedSettings: GeneralSettingsType) => void;
 }
 
-export default function GeneralSettings({
-  settings,
-  onUpdate,
-}: GeneralSettingsProps) {
+
+
+
+
+export default function GeneralSettings({settings,onUpdate}:GeneralSettingsProps) {
 
   return (
     <div className="space-y-5 pt-6">
