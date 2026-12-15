@@ -94,7 +94,7 @@ export default function EditorDashboard() {
               onUpdate={handleHeaderUpdate}></HeaderSettings>
             )}
 
-            {activeTab !== "General" && (
+            {/* {activeTab !== ('General') && (
               <div className="py-6">
                 <h3 className="font-semibold text-gray-800">
                   {activeTab} Settings
@@ -103,7 +103,7 @@ export default function EditorDashboard() {
                   We`ll build this section next.
                 </p>
               </div>
-            )}
+            )} */}
           </div>
 
         </section>

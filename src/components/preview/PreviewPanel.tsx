@@ -25,6 +25,7 @@ export default function PreviewPanel({
   const storefrontStyles = {
     "--primary": theme.general.primaryColor,
     "--secondary": theme.general.secondaryColor,
+    fontFamily:theme.general.font,
   } as CSSProperties;
 
   return (
@@ -77,6 +78,21 @@ export default function PreviewPanel({
 
           {/* Store header */}
           <header className="border-b border-gray-200/50 p-5">
+
+            {theme.header.announceBarEnabled && (
+              <div
+                className="px-4 py-2 text-center text-sm rounded-md"
+                style={{
+                  backgroundColor: "var(--primary)",
+                  color: "var(--secondary)",
+                }}
+              >
+                {theme.header.announceBarText}
+              </div>
+            )}
+
+
+
             {theme.header.logoUrl ? (
               <Image
                 src={theme.header.logoUrl}
@@ -96,7 +112,20 @@ export default function PreviewPanel({
                 {theme.general.storeName}
               </h1>
             )}
+            <nav className="flex items-center gap-6">
+              {theme.header.navigationItems.map((item) => (
+                <a
+                  key={item.url}
+                  href={item.url}
+                  className="text-sm font-medium hover:opacity-70"
+                  style={{ color: "var(--primary)" }}
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
           </header>
+
 
           {/* Hero placeholder */}
           <div className="flex min-h-87.5 flex-col items-center justify-center p-8 text-center">
