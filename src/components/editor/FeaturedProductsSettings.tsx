@@ -1,7 +1,7 @@
 'use client';
 
 import type { FeaturedProductsSettings as FeaturedProductsSettingsType } from "@/types/theme";
-
+import { products } from "@/data/products";
 
 interface FeaturedProductsSettingsProps {
   settings: FeaturedProductsSettingsType,
@@ -76,9 +76,44 @@ export default function FeaturedProductsSettings({ settings, onUpdate }: Feature
 
 
       <div>
-        <label>
-          
-        </label>
+        <h3 className="mb-3 text-sm font-semibold text-gray-800">
+          Select Featured Products
+        </h3>
+
+        <div className="space-y-3">
+          {products.map((product) => (
+            <div
+              key={product.id}
+              className="flex items-center gap-3 rounded-lg border border-gray-200 p-3"
+            >
+              <input
+                type="checkbox"
+                checked={settings.selectedProductIds.includes(product.id)}
+                onChange={(e) => {
+                  const updatedProductIds = e.target.checked
+                    ? [...settings.selectedProductIds, product.id]
+                    : settings.selectedProductIds.filter(
+                      (id) => id !== product.id
+                    );
+
+                  onUpdate({
+                    ...settings,
+                    selectedProductIds: updatedProductIds,
+                  });
+                }}
+              />
+
+              <div>
+                <p className="text-sm font-medium text-gray-800">
+                  {product.name}
+                </p>
+                <p className="text-sm text-gray-500">
+                  ${product.price}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   )

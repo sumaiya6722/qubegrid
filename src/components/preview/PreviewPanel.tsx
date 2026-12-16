@@ -2,6 +2,7 @@
 
 import type { ThemeSettings } from "@/types/theme";
 import type { CSSProperties } from "react";
+import { products } from "@/data/products";
 import Image from "next/image";
 
 interface PreviewPanelProps {
@@ -16,17 +17,18 @@ interface PreviewPanelProps {
 
 
 
-export default function PreviewPanel({
-  previewMode,
-  onPreviewModeChange,
-  theme,
-}: PreviewPanelProps) {
+export default function PreviewPanel({ previewMode, onPreviewModeChange, theme, }: PreviewPanelProps) {
 
   const storefrontStyles = {
     "--primary": theme.general.primaryColor,
     "--secondary": theme.general.secondaryColor,
     fontFamily: theme.general.font,
   } as CSSProperties;
+
+  const selectedProductIds = products.filter((product) =>
+    theme.featuredProducts.selectedProductIds.includes(product.id)).slice(0, theme.featuredProducts.productsToShow);
+
+
 
   return (
 
@@ -47,8 +49,8 @@ export default function PreviewPanel({
           <button
             onClick={() => onPreviewModeChange("desktop")}
             className={`rounded-lg px-3 py-2 text-sm ${previewMode === "desktop"
-                ? "bg-gray-900 text-white"
-                : "bg-gray-100 text-gray-600"
+              ? "bg-gray-900 text-white"
+              : "bg-gray-100 text-gray-600"
               }`}
           >
             Desktop
@@ -57,8 +59,8 @@ export default function PreviewPanel({
           <button
             onClick={() => onPreviewModeChange("mobile")}
             className={`rounded-lg px-3 py-2 text-sm ${previewMode === "mobile"
-                ? "bg-gray-900 text-white"
-                : "bg-gray-100 text-gray-600"
+              ? "bg-gray-900 text-white"
+              : "bg-gray-100 text-gray-600"
               }`}
           >
             Mobile
@@ -157,6 +159,43 @@ export default function PreviewPanel({
               >
                 {theme.hero.buttonText}
               </a>
+            </section>
+          )}
+
+
+          {/* Featured Products */}
+          {theme.featuredProducts.enabled && (
+            <section className="px-8 py-12">
+              <h2 className="mb-8 text-center text-2xl font-bold">
+                {theme.featuredProducts.heading}
+              </h2>
+
+              <div className="grid grid-cols-2 gap-6">
+                {selectedProductIds.map((product) => (
+                  <div
+                    key={product.id}
+                    className="overflow-hidden rounded-lg border border-gray-200 bg-white"
+                  >
+                    <Image
+                      src={product.imageUrl}
+                      alt={product.name}
+                      width={400}
+                      height={400}
+                      className="h-40 w-full object-cover"
+                    />
+
+                    <div className="p-4">
+                      <h3 className="font-medium text-gray-900">
+                        {product.name}
+                      </h3>
+
+                      <p className="mt-2 text-sm text-gray-600">
+                        ${product.price}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </section>
           )}
 
