@@ -147,6 +147,18 @@ This updates the Hero settings without overwriting the other theme settings.
 
 The application currently uses React state to manage theme settings. Changes are reflected in the live preview during the current session. Settings reset to their default values when the page is refreshed.
 
+
+
+### Bonus Features
+
+- [x] Smooth transitions when switching between desktop and mobile preview modes using Motion.
+- [x] Local image upload preview for the Hero background using file selection and Next.js Image.
+- [x] Remove uploaded Hero background image directly from the editor.
+- [x] Temporary image preview using `URL.createObjectURL()` without requiring a backend or image upload API. Uploaded images are not permanently stored and will need to be selected again after refreshing the page.
+
+
+
+
 ## Deployment
 
 - **Live Demo:** [Live Link](https://qubegrid-beta.vercel.app/)
