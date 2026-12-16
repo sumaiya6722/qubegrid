@@ -8,7 +8,9 @@ import PreviewPanel from "../preview/PreviewPanel";
 import HeaderSettings from "./HeaderSettings";
 
 import { defaultTheme } from "@/data/defaultTheme";
-import type { ThemeSettings, GeneralSettings as GeneralSettingsType, HeaderSettings as HeaderSettingsType } from "@/types/theme";
+import type { FeaturedProductsSettings as FeaturedProductsSettingsType, ThemeSettings, GeneralSettings as GeneralSettingsType, HeaderSettings as HeaderSettingsType, HeroSettings as HeroSettingsType } from "@/types/theme";
+import HeroSettings from "./HeroSettings";
+import FeaturedProductsSettings from "./FeaturedProductsSettings";
 
 
 
@@ -40,6 +42,19 @@ export default function EditorDashboard() {
       header: updatedSettings,
     }))
   }
+
+  const handleHeroUpdate = (updatedSettings: HeroSettingsType) => {
+    setTheme((previousTheme) => ({ ...previousTheme, hero: updatedSettings }))
+  }
+
+
+  const handleFeaturedProductsUpdate = (updatedSettings: FeaturedProductsSettingsType) => {
+    setTheme((previousTheme) => ({
+      ...previousTheme,
+      featuredProducts: updatedSettings
+    }))
+  }
+
 
   return (
     <main className="min-h-screen bg-gray-50">
@@ -90,9 +105,23 @@ export default function EditorDashboard() {
 
             {activeTab === 'Header' && (
               <HeaderSettings
-              settings={theme.header}
-              onUpdate={handleHeaderUpdate}></HeaderSettings>
+                settings={theme.header}
+                onUpdate={handleHeaderUpdate}></HeaderSettings>
             )}
+
+
+            {activeTab === "Hero Section" && (
+              <HeroSettings settings={theme.hero} onUpdate={handleHeroUpdate}></HeroSettings>
+            )}
+
+
+
+
+            {activeTab === 'Featured Products' && (
+              <FeaturedProductsSettings settings={theme.featuredProducts} onUpdate={handleFeaturedProductsUpdate}></FeaturedProductsSettings>
+            )}
+
+
 
             {/* {activeTab !== ('General') && (
               <div className="py-6">

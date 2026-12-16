@@ -25,10 +25,11 @@ export default function PreviewPanel({
   const storefrontStyles = {
     "--primary": theme.general.primaryColor,
     "--secondary": theme.general.secondaryColor,
-    fontFamily:theme.general.font,
+    fontFamily: theme.general.font,
   } as CSSProperties;
 
   return (
+
     <section className="flex min-h-150 flex-col rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
 
       {/* Preview toolbar */}
@@ -46,8 +47,8 @@ export default function PreviewPanel({
           <button
             onClick={() => onPreviewModeChange("desktop")}
             className={`rounded-lg px-3 py-2 text-sm ${previewMode === "desktop"
-              ? "bg-gray-900 text-white"
-              : "bg-gray-100 text-gray-600"
+                ? "bg-gray-900 text-white"
+                : "bg-gray-100 text-gray-600"
               }`}
           >
             Desktop
@@ -56,8 +57,8 @@ export default function PreviewPanel({
           <button
             onClick={() => onPreviewModeChange("mobile")}
             className={`rounded-lg px-3 py-2 text-sm ${previewMode === "mobile"
-              ? "bg-gray-900 text-white"
-              : "bg-gray-100 text-gray-600"
+                ? "bg-gray-900 text-white"
+                : "bg-gray-100 text-gray-600"
               }`}
           >
             Mobile
@@ -70,18 +71,17 @@ export default function PreviewPanel({
 
         <div
           style={storefrontStyles}
-          className={`min-h-112.5 overflow-hidden rounded-xl bg-(--secondary) shadow-sm transition-all ${previewMode === "mobile"
-            ? "w-70"
-            : "w-full"
+          className={`min-h-112.5 overflow-hidden rounded-xl bg-(--secondary) shadow-sm transition-all ${previewMode === "mobile" ? "w-70" : "w-full"
             }`}
         >
 
           {/* Store header */}
           <header className="border-b border-gray-200/50 p-5">
 
+            {/* Announcement Bar */}
             {theme.header.announceBarEnabled && (
               <div
-                className="px-4 py-2 text-center text-sm rounded-md"
+                className="mb-4 rounded-md px-4 py-2 text-center text-sm"
                 style={{
                   backgroundColor: "var(--primary)",
                   color: "var(--secondary)",
@@ -91,77 +91,76 @@ export default function PreviewPanel({
               </div>
             )}
 
-
-
-            {theme.header.logoUrl ? (
-              <Image
-                src={theme.header.logoUrl}
-                alt={`${theme.general.storeName} logo`}
-                width={120}
-                height={40}
-                className="h-10 w-auto object-contain"
-              />
-            ) : (
-              <h1
-                className="text-xl font-bold"
-                style={{
-                  color: "var(--primary)",
-                  fontFamily: theme.general.font,
-                }}
-              >
-                {theme.general.storeName}
-              </h1>
-            )}
-            <nav className="flex items-center gap-6">
-              {theme.header.navigationItems.map((item) => (
-                <a
-                  key={item.url}
-                  href={item.url}
-                  className="text-sm font-medium hover:opacity-70"
-                  style={{ color: "var(--primary)" }}
+            {/* Store Logo / Name */}
+            <div className="flex items-center justify-between">
+              {theme.header.logoUrl ? (
+                <Image
+                  src={theme.header.logoUrl}
+                  alt={`${theme.general.storeName} logo`}
+                  width={120}
+                  height={40}
+                  className="h-10 w-auto object-contain"
+                />
+              ) : (
+                <h1
+                  className="text-xl font-bold"
+                  style={{
+                    color: "var(--primary)",
+                    fontFamily: theme.general.font,
+                  }}
                 >
-                  {item.label}
-                </a>
-              ))}
-            </nav>
+                  {theme.general.storeName}
+                </h1>
+              )}
+
+              {/* Navigation */}
+              <nav className="flex items-center gap-6">
+                {theme.header.navigationItems.map((item, index) => (
+                  <a
+                    key={index}
+                    href={item.url}
+                    className="text-sm font-medium hover:opacity-70"
+                    style={{ color: "var(--primary)" }}
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </nav>
+            </div>
           </header>
 
-
-          {/* Hero placeholder */}
-          <div className="flex min-h-87.5 flex-col items-center justify-center p-8 text-center">
-
-            <h2
-              className="text-3xl font-bold"
+          {/* Hero Section */}
+          {theme.hero.enabled && (
+            <section
+              className="px-8 py-20 text-center"
               style={{
-                color: "var(--primary)",
-                fontFamily: theme.general.font,
+                backgroundColor: "var(--secondary)",
+                backgroundImage: theme.hero.backgroundImageUrl
+                  ? `url(${theme.hero.backgroundImageUrl})`
+                  : "none",
+                backgroundSize: "cover",
+                backgroundPosition: "center",
               }}
             >
-              {theme.hero.heading}
-            </h2>
+              <h2 className="text-4xl font-bold">
+                {theme.hero.heading}
+              </h2>
 
-            <p className="mt-3 max-w-md text-sm"
-              style={{
-                color: "var(--primary)",
-                fontFamily: theme.general.font,
-              }}
-            >
-              {theme.hero.subheading}
-            </p>
+              <p className="mt-4">
+                {theme.hero.subheading}
+              </p>
 
-            <button
-              className="mt-6 rounded-lg px-6 py-3 text-sm font-medium"
-              style={{
-                backgroundColor: "var(--primary)",
-                color: "var(--secondary)",
-              }}
-            >
-              {theme.hero.buttonText}
-            </button>
+              <a
+                href={theme.hero.buttonUrl}
+                className="mt-6 inline-block rounded-lg px-6 py-3 text-white"
+                style={{ backgroundColor: "var(--primary)" }}
+              >
+                {theme.hero.buttonText}
+              </a>
+            </section>
+          )}
 
-          </div>
-
-          {/* Preview footer */}
+          {/* Preview Footer */}
           <footer
             className="p-5 text-center text-sm"
             style={{
@@ -175,5 +174,6 @@ export default function PreviewPanel({
         </div>
       </div>
     </section>
+
   );
 }
