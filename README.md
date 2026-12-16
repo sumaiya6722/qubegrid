@@ -149,7 +149,7 @@ The application currently uses React state to manage theme settings. Changes are
 
 
 
-### Bonus Features
+## Bonus Features
 
 - [x] Smooth transitions when switching between desktop and mobile preview modes using Motion.
 - [x] Local image upload preview for the Hero background using file selection and Next.js Image.
