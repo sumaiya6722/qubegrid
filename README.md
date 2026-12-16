@@ -169,9 +169,7 @@ Customization changes are maintained in application state and reset when the pag
 
 ## Deployment
 
-**Live Demo:** YOUR_LIVE_DEPLOYMENT_URL
-
-**GitHub Repository:** YOUR_GITHUB_REPOSITORY_URL
+**Live Demo:** [Live Link](https://qubegrid-beta.vercel.app/)
 
 ---
 Built with Next.js, React, TypeScript, and Tailwind CSS.
