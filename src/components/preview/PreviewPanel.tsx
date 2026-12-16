@@ -61,7 +61,7 @@ export default function PreviewPanel({
         <div className="flex gap-2">
           <button
             onClick={() => onPreviewModeChange("desktop")}
-            className={`rounded-lg px-3 py-2 text-sm ${previewMode === "desktop"
+            className={`rounded-lg px-3 py-2 text-sm hover:cursor-pointer ${previewMode === "desktop"
               ? "bg-gray-900 text-white"
               : "bg-gray-100 text-gray-600"
               }`}
@@ -71,7 +71,7 @@ export default function PreviewPanel({
 
           <button
             onClick={() => onPreviewModeChange("mobile")}
-            className={`rounded-lg px-3 py-2 text-sm ${previewMode === "mobile"
+            className={`rounded-lg px-3 py-2 text-sm hover:cursor-pointer ${previewMode === "mobile"
               ? "bg-gray-900 text-white"
               : "bg-gray-100 text-gray-600"
               }`}

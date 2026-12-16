@@ -1,8 +1,6 @@
-
 "use client";
 
-import type {
-  FooterSettings as FooterSettingsType,
+import type { FooterSettings as FooterSettingsType,
 } from "@/types/theme";
 
 import { Input } from "@/components/ui/input";
@@ -14,6 +12,10 @@ interface FooterSettingsProps {
   onUpdate: (updatedSettings: FooterSettingsType) => void;
 }
 
+
+
+
+
 export default function FooterSettings({
   settings,
   onUpdate,
@@ -23,13 +25,14 @@ export default function FooterSettings({
 
       {/* Description */}
       <div>
-        <label className="mb-2 block text-sm font-medium text-gray-700">
+        <label className="mb-2 block text-md font-medium text-gray-700">
           Description
         </label>
 
         <Input
           type="text"
           value={settings.description}
+          className="text-gray-500"
           onChange={(e) =>
             onUpdate({
               ...settings,
@@ -42,12 +45,13 @@ export default function FooterSettings({
 
       {/* Copyright Text */}
       <div>
-        <label className="mb-2 block text-sm font-medium text-gray-700">
+        <label className="my-2 block text-md font-medium text-gray-700">
           Copyright Text
         </label>
 
         <Textarea
           value={settings.copyrightText}
+          className="text-gray-500"
           onChange={(e) =>
             onUpdate({
               ...settings,
@@ -61,7 +65,7 @@ export default function FooterSettings({
 
       {/* Social Media Links */}
       <div>
-        <h3 className="mb-3 text-sm font-semibold text-gray-800">
+        <h3 className="mb-3 text-md font-semibold text-gray-800">
           Social Media Links
         </h3>
 
@@ -75,6 +79,7 @@ export default function FooterSettings({
             <Input
               type="text"
               value={link.platform}
+              className="text-gray-500"
               placeholder="Platform name"
               onChange={(e) =>
                 onUpdate({
@@ -93,6 +98,7 @@ export default function FooterSettings({
             <Input
               type="text"
               value={link.url}
+              className="text-gray-500"
               placeholder="Social media URL"
               onChange={(e) =>
                 onUpdate({

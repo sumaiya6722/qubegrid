@@ -29,13 +29,14 @@ export default function FeaturedProductsSettings({
 
       {/* Section Heading */}
       <div>
-        <label className="mb-2 block text-sm font-medium text-gray-700">
+        <label className="mb-2 block text-md font-medium text-gray-700">
           Section Heading
         </label>
 
         <Input
           type="text"
           value={settings.heading}
+          className="text-gray-500"
           onChange={(e) =>
             onUpdate({
               ...settings,
@@ -47,13 +48,14 @@ export default function FeaturedProductsSettings({
       </div>
 
       {/* Number of Products */}
-      <div>
-        <label className="mb-2 block text-sm font-medium text-gray-700">
+      <div className="mt-2">
+        <label className="mb-2 block text-md font-medium text-gray-700">
           Number of Products
         </label>
 
         <Input
           type="number"
+          className="text-gray-500"
           min={1}
           max={12}
           value={settings.productsToShow}
@@ -70,7 +72,7 @@ export default function FeaturedProductsSettings({
       <div className="flex items-center justify-between">
         <label
           htmlFor="featured-enabled"
-          className="text-sm font-medium text-gray-700"
+          className="text-md my-3 font-medium text-gray-700"
         >
           Enable Featured Products
         </label>
@@ -89,7 +91,7 @@ export default function FeaturedProductsSettings({
 
       {/* Select Featured Products */}
       <div>
-        <h3 className="mb-3 text-sm font-semibold text-gray-800">
+        <h3 className="mb-3 text-md font-semibold text-gray-800">
           Select Featured Products
         </h3>
 

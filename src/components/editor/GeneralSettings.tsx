@@ -33,7 +33,7 @@ export default function GeneralSettings({
 
       {/* Store Name */}
       <div>
-        <label className="mb-2 block text-sm font-medium text-gray-700">
+        <label className="my-2 block text-md font-medium text-gray-700">
           Store Name
         </label>
 
@@ -52,7 +52,7 @@ export default function GeneralSettings({
 
       {/* Primary Color */}
       <div>
-        <label className="mb-2 block text-sm font-medium text-gray-700">
+        <label className="mt-2 block text-md font-medium text-gray-700">
           Primary Color
         </label>
 
@@ -66,7 +66,7 @@ export default function GeneralSettings({
                 primaryColor: e.target.value,
               })
             }
-            className="h-10 w-14 cursor-pointer"
+            className="h-10 w-14 text-gray-500 cursor-pointer"
           />
 
           <span className="text-sm text-gray-600">
@@ -77,7 +77,7 @@ export default function GeneralSettings({
 
       {/* Secondary Color */}
       <div>
-        <label className="mb-2 block text-sm font-medium text-gray-700">
+        <label className="mt-2 block text-md font-medium text-gray-700">
           Secondary Color
         </label>
 
@@ -102,7 +102,7 @@ export default function GeneralSettings({
 
       {/* Font Selection */}
       <div>
-        <label className="mb-2 block text-sm font-medium text-gray-700">
+        <label className="mb-2 block text-md font-medium text-gray-700">
           Font Family
         </label>
 

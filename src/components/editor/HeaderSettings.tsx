@@ -9,7 +9,7 @@ interface HeaderSettingsProps {
 }
 
 const inputClass =
-  "w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 outline-none focus:border-gray-900";
+  "w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 placeholder:text-gray-400 outline-none focus:border-gray-900";
 
 
 
@@ -27,7 +27,7 @@ export default function HeaderSettings({
 
       {/* Logo URL */}
       <div>
-        <label className="mb-2 block text-sm font-medium text-gray-700">
+        <label className="my-2 block text-md font-semibold text-gray-700">
           Logo URL
         </label>
 
@@ -47,7 +47,7 @@ export default function HeaderSettings({
 
       {/* Navigation Menu */}
       <div>
-        <h3 className="mb-3 text-sm font-semibold text-gray-800">
+        <h3 className="mb-3 text-md font-semibold text-gray-800">
           Navigation Items
         </h3>
 
@@ -132,7 +132,7 @@ export default function HeaderSettings({
 
       {/* Announcement Bar Toggle */}
       <div className="flex items-center justify-between">
-        <label className="text-sm font-medium text-gray-700">
+        <label className="text-md my-3 font-medium text-gray-700">
           Show Announcement Bar
         </label>
 
@@ -151,7 +151,7 @@ export default function HeaderSettings({
 
       {/* Announcement Text */}
       <div>
-        <label className="mb-2 block text-sm font-medium text-gray-900">
+        <label className="mb-2 block text-md font-medium text-gray-900">
           Announcement Text
         </label>
 

@@ -20,6 +20,10 @@ import FooterSettings from "./FooterSettings";
 
 export default function EditorDashboard() {
 
+  const handleSaveChanges = () => {
+    localStorage.setItem('qubegrid-theme', JSON.stringify(theme));
+  }
+
   // Main theme state
   const [theme, setTheme] = useState<ThemeSettings>(defaultTheme);
 
@@ -76,7 +80,7 @@ export default function EditorDashboard() {
             Theme Editor
           </span>
 
-          <button className="rounded-lg bg-gray-900 px-4 py-2 text-sm text-white">
+          <button onClick={handleSaveChanges} className="rounded-lg bg-gray-900 px-4 py-2 text-sm text-white hover:cursor-pointer">
             Save Changes
           </button>
         </div>
