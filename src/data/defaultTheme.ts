@@ -38,7 +38,24 @@ export const defaultTheme: ThemeSettings = {
 
   footer: {
     description: "Thoughtfully selected pieces for your everyday life.",
-    socialLinks: [],
+    socialLinks: [
+      {
+        platform: "Instagram",
+        url: "https://www.instagram.com/yourstore/",
+      },
+      {
+        platform: "Facebook",
+        url: "https://www.facebook.com/yourstore/",
+      },
+      {
+        platform: "Pinterest",
+        url: "https://www.pinterest.com/yourstore/",
+      },
+      {
+        platform: "TikTok",
+        url: "https://www.tiktok.com/@yourstore",
+      },
+    ],
     copyrightText: "© 2026 Maison. All rights reserved.",
   },
 };

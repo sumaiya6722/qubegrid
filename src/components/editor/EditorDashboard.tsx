@@ -8,9 +8,10 @@ import PreviewPanel from "../preview/PreviewPanel";
 import HeaderSettings from "./HeaderSettings";
 
 import { defaultTheme } from "@/data/defaultTheme";
-import type { FeaturedProductsSettings as FeaturedProductsSettingsType, ThemeSettings, GeneralSettings as GeneralSettingsType, HeaderSettings as HeaderSettingsType, HeroSettings as HeroSettingsType } from "@/types/theme";
+import type { FeaturedProductsSettings as FeaturedProductsSettingsType, ThemeSettings, GeneralSettings as GeneralSettingsType, HeaderSettings as HeaderSettingsType, HeroSettings as HeroSettingsType, FooterSettings as FooterSettingsType} from "@/types/theme";
 import HeroSettings from "./HeroSettings";
 import FeaturedProductsSettings from "./FeaturedProductsSettings";
+import FooterSettings from "./FooterSettings";
 
 
 
@@ -53,6 +54,11 @@ export default function EditorDashboard() {
       ...previousTheme,
       featuredProducts: updatedSettings
     }))
+  }
+
+
+  const handleFooterUpdate = (updatedSettings:FooterSettingsType) => {
+    setTheme((previousTheme)=> ({...previousTheme,footer:updatedSettings}))
   }
 
 
@@ -121,6 +127,10 @@ export default function EditorDashboard() {
               <FeaturedProductsSettings settings={theme.featuredProducts} onUpdate={handleFeaturedProductsUpdate}></FeaturedProductsSettings>
             )}
 
+
+            {activeTab === 'Footer' && (
+              <FooterSettings settings={theme.footer} onUpdate={handleFooterUpdate}></FooterSettings>
+            )}
 
 
             {/* {activeTab !== ('General') && (

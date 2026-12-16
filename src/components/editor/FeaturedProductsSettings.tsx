@@ -1,21 +1,27 @@
-'use client';
 
-import type { FeaturedProductsSettings as FeaturedProductsSettingsType } from "@/types/theme";
+"use client";
+
+import type {
+  FeaturedProductsSettings as FeaturedProductsSettingsType,
+} from "@/types/theme";
 import { products } from "@/data/products";
 
 interface FeaturedProductsSettingsProps {
-  settings: FeaturedProductsSettingsType,
-  onUpdate: (updatedSettings: FeaturedProductsSettingsType) => void,
+  settings: FeaturedProductsSettingsType;
+  onUpdate: (updatedSettings: FeaturedProductsSettingsType) => void;
 }
 
-
-
-
-export default function FeaturedProductsSettings({ settings, onUpdate }: FeaturedProductsSettingsProps) {
+export default function FeaturedProductsSettings({
+  settings,
+  onUpdate,
+}: FeaturedProductsSettingsProps) {
+  const inputClass =
+    "w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 outline-none focus:border-gray-900";
 
   return (
-    <div>
+    <div className="space-y-5 pt-6">
 
+      {/* Section Heading */}
       <div>
         <label className="mb-2 block text-sm font-medium text-gray-700">
           Section Heading
@@ -31,10 +37,11 @@ export default function FeaturedProductsSettings({ settings, onUpdate }: Feature
             })
           }
           placeholder="Enter section heading"
-          className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+          className={inputClass}
         />
       </div>
 
+      {/* Number of Products */}
       <div>
         <label className="mb-2 block text-sm font-medium text-gray-700">
           Number of Products
@@ -51,11 +58,11 @@ export default function FeaturedProductsSettings({ settings, onUpdate }: Feature
               productsToShow: Number(e.target.value),
             })
           }
-          className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+          className={inputClass}
         />
       </div>
 
-
+      {/* Enable Featured Products */}
       <div className="flex items-center justify-between">
         <label className="text-sm font-medium text-gray-700">
           Enable Featured Products
@@ -70,11 +77,11 @@ export default function FeaturedProductsSettings({ settings, onUpdate }: Feature
               enabled: e.target.checked,
             })
           }
-          className="h-4 w-4 accent-gray-900"
+          className="h-4 w-4 accent-blue-600"
         />
       </div>
 
-
+      {/* Select Featured Products */}
       <div>
         <h3 className="mb-3 text-sm font-semibold text-gray-800">
           Select Featured Products
@@ -84,7 +91,7 @@ export default function FeaturedProductsSettings({ settings, onUpdate }: Feature
           {products.map((product) => (
             <div
               key={product.id}
-              className="flex items-center gap-3 rounded-lg border border-gray-200 p-3"
+              className="flex items-center gap-3 rounded-lg border border-gray-200 bg-white p-3"
             >
               <input
                 type="checkbox"
@@ -93,20 +100,22 @@ export default function FeaturedProductsSettings({ settings, onUpdate }: Feature
                   const updatedProductIds = e.target.checked
                     ? [...settings.selectedProductIds, product.id]
                     : settings.selectedProductIds.filter(
-                      (id) => id !== product.id
-                    );
+                        (id) => id !== product.id
+                      );
 
                   onUpdate({
                     ...settings,
                     selectedProductIds: updatedProductIds,
                   });
                 }}
+                className="h-4 w-4 accent-blue-600"
               />
 
               <div>
                 <p className="text-sm font-medium text-gray-800">
                   {product.name}
                 </p>
+
                 <p className="text-sm text-gray-500">
                   ${product.price}
                 </p>
@@ -116,5 +125,5 @@ export default function FeaturedProductsSettings({ settings, onUpdate }: Feature
         </div>
       </div>
     </div>
-  )
+  );
 }

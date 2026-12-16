@@ -1,3 +1,4 @@
+
 "use client";
 
 import type { HeaderSettings as HeaderSettingsType } from "@/types/theme";
@@ -7,18 +8,14 @@ interface HeaderSettingsProps {
   onUpdate: (updatedSettings: HeaderSettingsType) => void;
 }
 
-
-
-
 export default function HeaderSettings({
   settings,
   onUpdate,
 }: HeaderSettingsProps) {
-
   return (
     <div className="space-y-5 pt-6">
 
-      {/* logo url  */}
+      {/* Logo URL */}
       <div>
         <label className="mb-2 block text-sm font-medium text-gray-700">
           Logo URL
@@ -34,12 +31,11 @@ export default function HeaderSettings({
             })
           }
           placeholder="Enter your logo image URL"
-          className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-gray-900"
+          className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 outline-none focus:border-gray-900"
         />
       </div>
 
-
-      {/* navigation menu  */}
+      {/* Navigation Menu */}
       <div>
         <h3 className="mb-3 text-sm font-semibold text-gray-800">
           Navigation Items
@@ -47,6 +43,8 @@ export default function HeaderSettings({
 
         {settings.navigationItems.map((item, index) => (
           <div key={index} className="mb-4 grid grid-cols-2 gap-3">
+
+            {/* Navigation Label */}
             <input
               type="text"
               value={item.label}
@@ -62,9 +60,10 @@ export default function HeaderSettings({
                   ),
                 })
               }
-              className="rounded-lg border border-gray-300 px-3 py-2 text-sm"
+              className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400"
             />
 
+            {/* Navigation URL */}
             <input
               type="text"
               value={item.url}
@@ -80,15 +79,28 @@ export default function HeaderSettings({
                   ),
                 })
               }
-              className="rounded-lg border border-gray-300 px-3 py-2 text-sm"
+              className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400"
             />
 
-            <button type="button" className="col-span-2 text-left text-sm text-red-600 hover:text-red-800" onClick={() => onUpdate({ ...settings, navigationItems: settings.navigationItems.filter((_, navIndex) => navIndex !== index) })}>
+            {/* Remove Navigation Item */}
+            <button
+              type="button"
+              className="col-span-2 text-left text-sm text-red-600 hover:text-red-800"
+              onClick={() =>
+                onUpdate({
+                  ...settings,
+                  navigationItems: settings.navigationItems.filter(
+                    (_, navIndex) => navIndex !== index
+                  ),
+                })
+              }
+            >
               Remove
             </button>
           </div>
         ))}
 
+        {/* Add Navigation Item */}
         <button
           type="button"
           onClick={() =>
@@ -106,8 +118,7 @@ export default function HeaderSettings({
         </button>
       </div>
 
-
-      {/* announcement bar */}
+      {/* Announcement Bar Toggle */}
       <div className="flex items-center justify-between">
         <label className="text-sm font-medium text-gray-700">
           Show Announcement Bar
@@ -122,14 +133,13 @@ export default function HeaderSettings({
               announceBarEnabled: e.target.checked,
             })
           }
-          className="h-4 w-4 accent-gray-900"
+          className="h-4 w-4"
         />
       </div>
 
-
-      {/* announcement text  */}
+      {/* Announcement Text */}
       <div>
-        <label className="mb-2 block text-sm font-medium text-gray-700">
+        <label className="mb-2 block font-semibold font-lg text-gray-900">
           Announcement Text
         </label>
 
@@ -143,7 +153,7 @@ export default function HeaderSettings({
             })
           }
           placeholder="Enter announcement text"
-          className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+          className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-500 placeholder:text-gray-400"
         />
       </div>
 

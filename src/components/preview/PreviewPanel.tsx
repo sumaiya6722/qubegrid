@@ -11,29 +11,26 @@ interface PreviewPanelProps {
   theme: ThemeSettings;
 }
 
-
-
-
-
-
-
-export default function PreviewPanel({ previewMode, onPreviewModeChange, theme, }: PreviewPanelProps) {
-
+export default function PreviewPanel({
+  previewMode,
+  onPreviewModeChange,
+  theme,
+}: PreviewPanelProps) {
   const storefrontStyles = {
     "--primary": theme.general.primaryColor,
     "--secondary": theme.general.secondaryColor,
     fontFamily: theme.general.font,
+    color: theme.general.primaryColor,
   } as CSSProperties;
 
-  const selectedProductIds = products.filter((product) =>
-    theme.featuredProducts.selectedProductIds.includes(product.id)).slice(0, theme.featuredProducts.productsToShow);
-
-
+  const selectedProducts = products
+    .filter((product) =>
+      theme.featuredProducts.selectedProductIds.includes(product.id)
+    )
+    .slice(0, theme.featuredProducts.productsToShow);
 
   return (
-
     <section className="flex min-h-150 flex-col rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-
       {/* Preview toolbar */}
       <div className="mb-6 flex items-center justify-between">
         <div>
@@ -48,20 +45,22 @@ export default function PreviewPanel({ previewMode, onPreviewModeChange, theme, 
         <div className="flex gap-2">
           <button
             onClick={() => onPreviewModeChange("desktop")}
-            className={`rounded-lg px-3 py-2 text-sm ${previewMode === "desktop"
-              ? "bg-gray-900 text-white"
-              : "bg-gray-100 text-gray-600"
-              }`}
+            className={`rounded-lg px-3 py-2 text-sm ${
+              previewMode === "desktop"
+                ? "bg-gray-900 text-white"
+                : "bg-gray-100 text-gray-600"
+            }`}
           >
             Desktop
           </button>
 
           <button
             onClick={() => onPreviewModeChange("mobile")}
-            className={`rounded-lg px-3 py-2 text-sm ${previewMode === "mobile"
-              ? "bg-gray-900 text-white"
-              : "bg-gray-100 text-gray-600"
-              }`}
+            className={`rounded-lg px-3 py-2 text-sm ${
+              previewMode === "mobile"
+                ? "bg-gray-900 text-white"
+                : "bg-gray-100 text-gray-600"
+            }`}
           >
             Mobile
           </button>
@@ -70,16 +69,14 @@ export default function PreviewPanel({ previewMode, onPreviewModeChange, theme, 
 
       {/* Storefront */}
       <div className="flex flex-1 items-center justify-center overflow-auto rounded-xl bg-gray-100 p-4">
-
         <div
           style={storefrontStyles}
-          className={`min-h-112.5 overflow-hidden rounded-xl bg-(--secondary) shadow-sm transition-all ${previewMode === "mobile" ? "w-70" : "w-full"
-            }`}
+          className={`min-h-112.5 overflow-hidden rounded-xl bg-(--secondary) shadow-sm transition-all ${
+            previewMode === "mobile" ? "w-70" : "w-full"
+          }`}
         >
-
           {/* Store header */}
           <header className="border-b border-gray-200/50 p-5">
-
             {/* Announcement Bar */}
             {theme.header.announceBarEnabled && (
               <div
@@ -104,13 +101,7 @@ export default function PreviewPanel({ previewMode, onPreviewModeChange, theme, 
                   className="h-10 w-auto object-contain"
                 />
               ) : (
-                <h1
-                  className="text-xl font-bold"
-                  style={{
-                    color: "var(--primary)",
-                    fontFamily: theme.general.font,
-                  }}
-                >
+                <h1 className="text-xl font-bold">
                   {theme.general.storeName}
                 </h1>
               )}
@@ -144,11 +135,11 @@ export default function PreviewPanel({ previewMode, onPreviewModeChange, theme, 
                 backgroundPosition: "center",
               }}
             >
-              <h2 className="text-4xl font-bold">
+              <h2 className="text-4xl font-bold text-gray-900">
                 {theme.hero.heading}
               </h2>
 
-              <p className="mt-4">
+              <p className="mt-4 text-gray-700">
                 {theme.hero.subheading}
               </p>
 
@@ -162,16 +153,15 @@ export default function PreviewPanel({ previewMode, onPreviewModeChange, theme, 
             </section>
           )}
 
-
           {/* Featured Products */}
           {theme.featuredProducts.enabled && (
             <section className="px-8 py-12">
-              <h2 className="mb-8 text-center text-2xl font-bold">
+              <h2 className="mb-8 text-center text-2xl font-bold text-gray-900">
                 {theme.featuredProducts.heading}
               </h2>
 
               <div className="grid grid-cols-2 gap-6">
-                {selectedProductIds.map((product) => (
+                {selectedProducts.map((product) => (
                   <div
                     key={product.id}
                     className="overflow-hidden rounded-lg border border-gray-200 bg-white"
@@ -199,20 +189,32 @@ export default function PreviewPanel({ previewMode, onPreviewModeChange, theme, 
             </section>
           )}
 
-          {/* Preview Footer */}
-          <footer
-            className="p-5 text-center text-sm"
-            style={{
-              backgroundColor: "var(--primary)",
-              color: "var(--secondary)",
-            }}
-          >
-            {theme.general.storeName}
-          </footer>
+          {/* Footer */}
+          <footer className="px-8 py-10 text-center">
+            <p className="mb-4 text-gray-600">
+              {theme.footer.description}
+            </p>
 
+            <div className="mb-4 flex justify-center gap-4">
+              {theme.footer.socialLinks.map((link, index) => (
+                <a
+                  key={index}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-gray-700 underline"
+                >
+                  {link.platform}
+                </a>
+              ))}
+            </div>
+
+            <p className="text-sm text-gray-500">
+              {theme.footer.copyrightText}
+            </p>
+          </footer>
         </div>
       </div>
     </section>
-
   );
 }

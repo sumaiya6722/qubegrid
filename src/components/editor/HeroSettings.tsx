@@ -1,19 +1,24 @@
-'use client';
+
+"use client";
 
 import type { HeroSettings as HeroSettingsType } from "@/types/theme";
 
 interface HeroSettingsProps {
-  settings: HeroSettingsType,
-  onUpdate: (updatedSettings: HeroSettingsType) => void,
+  settings: HeroSettingsType;
+  onUpdate: (updatedSettings: HeroSettingsType) => void;
 }
 
+export default function HeroSettings({
+  settings,
+  onUpdate,
+}: HeroSettingsProps) {
+  const inputClass =
+    "w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 outline-none focus:border-gray-900";
 
-
-
-export default function HeroSettings({ settings, onUpdate }: HeroSettingsProps) {
   return (
-    <div className="flex flex-col mt-7 space-y-4">
+    <div className="mt-7 flex flex-col space-y-4">
 
+      {/* Hero Heading */}
       <div>
         <label className="mb-2 block text-sm font-medium text-gray-700">
           Hero Heading
@@ -29,10 +34,11 @@ export default function HeroSettings({ settings, onUpdate }: HeroSettingsProps) 
             })
           }
           placeholder="Enter hero heading"
-          className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+          className={inputClass}
         />
       </div>
 
+      {/* Hero Subheading */}
       <div>
         <label className="mb-2 block text-sm font-medium text-gray-700">
           Hero Subheading
@@ -48,12 +54,11 @@ export default function HeroSettings({ settings, onUpdate }: HeroSettingsProps) 
           }
           placeholder="Enter hero subheading"
           rows={3}
-          className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+          className={inputClass}
         />
       </div>
 
-
-
+      {/* Background Image URL */}
       <div>
         <label className="mb-2 block text-sm font-medium text-gray-700">
           Background Image URL
@@ -69,11 +74,11 @@ export default function HeroSettings({ settings, onUpdate }: HeroSettingsProps) 
             })
           }
           placeholder="Enter background image URL"
-          className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+          className={inputClass}
         />
       </div>
 
-
+      {/* Button Text */}
       <div>
         <label className="mb-2 block text-sm font-medium text-gray-700">
           Button Text
@@ -89,11 +94,11 @@ export default function HeroSettings({ settings, onUpdate }: HeroSettingsProps) 
             })
           }
           placeholder="Enter button text"
-          className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+          className={inputClass}
         />
       </div>
 
-
+      {/* Button URL */}
       <div>
         <label className="mb-2 block text-sm font-medium text-gray-700">
           Button URL
@@ -109,10 +114,11 @@ export default function HeroSettings({ settings, onUpdate }: HeroSettingsProps) 
             })
           }
           placeholder="Enter button URL"
-          className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+          className={inputClass}
         />
       </div>
 
+      {/* Enable Hero Section */}
       <div className="flex items-center justify-between">
         <label className="text-sm font-medium text-gray-700">
           Enable Hero Section
@@ -130,9 +136,6 @@ export default function HeroSettings({ settings, onUpdate }: HeroSettingsProps) 
           className="h-4 w-4 accent-gray-900"
         />
       </div>
-
-
     </div>
-
-  )
+  );
 }
