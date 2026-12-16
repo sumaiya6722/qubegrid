@@ -149,7 +149,6 @@ The application currently uses React state to manage theme settings. Changes are
 
 ## Deployment
 
-- **GitHub Repository:** YOUR_GITHUB_REPOSITORY_URL
 - **Live Demo:** [Live Link](https://qubegrid-beta.vercel.app/)
 
 ## Author
