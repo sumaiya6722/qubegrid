@@ -5,6 +5,10 @@ import type {
   FooterSettings as FooterSettingsType,
 } from "@/types/theme";
 
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Button } from "@/components/ui/button";
+
 interface FooterSettingsProps {
   settings: FooterSettingsType;
   onUpdate: (updatedSettings: FooterSettingsType) => void;
@@ -23,7 +27,7 @@ export default function FooterSettings({
           Description
         </label>
 
-        <input
+        <Input
           type="text"
           value={settings.description}
           onChange={(e) =>
@@ -32,7 +36,7 @@ export default function FooterSettings({
               description: e.target.value,
             })
           }
-          className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+          placeholder="Enter footer description"
         />
       </div>
 
@@ -42,7 +46,7 @@ export default function FooterSettings({
           Copyright Text
         </label>
 
-        <textarea
+        <Textarea
           value={settings.copyrightText}
           onChange={(e) =>
             onUpdate({
@@ -50,7 +54,8 @@ export default function FooterSettings({
               copyrightText: e.target.value,
             })
           }
-          className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+          placeholder="Enter copyright text"
+          rows={3}
         />
       </div>
 
@@ -61,9 +66,13 @@ export default function FooterSettings({
         </h3>
 
         {settings.socialLinks.map((link, index) => (
-          <div key={index} className="mb-4 space-y-3 rounded-lg border border-gray-200 p-3">
+          <div
+            key={index}
+            className="mb-4 space-y-3 rounded-lg border border-gray-200 p-3"
+          >
 
-            <input
+            {/* Platform Name */}
+            <Input
               type="text"
               value={link.platform}
               placeholder="Platform name"
@@ -78,10 +87,10 @@ export default function FooterSettings({
                   ),
                 })
               }
-              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
             />
 
-            <input
+            {/* Social Media URL */}
+            <Input
               type="text"
               value={link.url}
               placeholder="Social media URL"
@@ -96,11 +105,13 @@ export default function FooterSettings({
                   ),
                 })
               }
-              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
             />
 
-            <button
+            {/* Remove Social Link */}
+            <Button
               type="button"
+              variant="destructive"
+              size="sm"
               onClick={() =>
                 onUpdate({
                   ...settings,
@@ -109,18 +120,18 @@ export default function FooterSettings({
                   ),
                 })
               }
-              className=" text-sm text-red-700 hover:text-red-800"
             >
               Remove
-            </button>
+            </Button>
 
           </div>
         ))}
       </div>
 
-
-      <button
+      {/* Add Social Link */}
+      <Button
         type="button"
+        variant="outline"
         onClick={() =>
           onUpdate({
             ...settings,
@@ -133,10 +144,9 @@ export default function FooterSettings({
             ],
           })
         }
-        className="rounded-lg bg-gray-900 px-4 py-2 text-sm text-white hover:bg-gray-700"
       >
         + Add Social Link
-      </button>
+      </Button>
 
     </div>
   );

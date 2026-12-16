@@ -1,18 +1,26 @@
+
 "use client";
 
 import type { GeneralSettings as GeneralSettingsType } from "@/types/theme";
+
+import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 interface GeneralSettingsProps {
   settings: GeneralSettingsType;
   onUpdate: (updatedSettings: GeneralSettingsType) => void;
 }
 
-
-
-
-
-export default function GeneralSettings({settings,onUpdate}:GeneralSettingsProps) {
-
+export default function GeneralSettings({
+  settings,
+  onUpdate,
+}: GeneralSettingsProps) {
   return (
     <div className="space-y-5 pt-6">
 
@@ -22,7 +30,7 @@ export default function GeneralSettings({settings,onUpdate}:GeneralSettingsProps
           Store Name
         </label>
 
-        <input
+        <Input
           type="text"
           value={settings.storeName}
           onChange={(e) =>
@@ -31,7 +39,6 @@ export default function GeneralSettings({settings,onUpdate}:GeneralSettingsProps
               storeName: e.target.value,
             })
           }
-          className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-gray-900"
           placeholder="Enter your store name"
         />
       </div>
@@ -92,21 +99,26 @@ export default function GeneralSettings({settings,onUpdate}:GeneralSettingsProps
           Font Family
         </label>
 
-        <select
+        <Select
           value={settings.font}
-          onChange={(e) =>
+          onValueChange={(value) =>
             onUpdate({
               ...settings,
-              font: e.target.value as GeneralSettingsType["font"],
+              font: value as GeneralSettingsType["font"],
             })
           }
-          className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-gray-900"
         >
-          <option value="Arial">Arial</option>
-          <option value="Georgia">Georgia</option>
-          <option value="Inter">Inter</option>
-          <option value="Roboto">Roboto</option>
-        </select>
+          <SelectTrigger className="w-full">
+            <SelectValue placeholder="Select a font" />
+          </SelectTrigger>
+
+          <SelectContent>
+            <SelectItem value="Arial">Arial</SelectItem>
+            <SelectItem value="Georgia">Georgia</SelectItem>
+            <SelectItem value="Inter">Inter</SelectItem>
+            <SelectItem value="Roboto">Roboto</SelectItem>
+          </SelectContent>
+        </Select>
       </div>
 
     </div>

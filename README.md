@@ -1,61 +1,65 @@
 
 # QubeGrid – Theme Customization Interface
 
-QubeGrid is a responsive storefront theme customization interface built with Next.js, React, TypeScript, and Tailwind CSS.
-
-It allows users to customize different sections of an online store and see their changes reflected instantly in a live storefront preview.
+QubeGrid is a theme customization interface built with Next.js, React, TypeScript, and Tailwind CSS. It allows users to customize different sections of an online storefront and see changes instantly through a live preview.
 
 ## Features
 
-- **General Settings:** Customize store name, primary color, secondary color, and font.
-- **Header Settings:** Configure logo URL, navigation items, and announcement bar.
-- **Hero Section:** Edit hero heading, subheading, background image, and button details.
+- **General Settings:** Customize store name, primary color, secondary color, and font family.
+- **Header Settings:** Configure the logo URL, navigation links, and announcement bar.
+- **Hero Section:** Customize the hero heading, subheading, background image, and button.
 - **Featured Products:** Select products, customize the section heading, and control the number of displayed products.
-- **Footer Settings:** Customize footer description, social media links, and copyright text.
-- **Live Preview:** View storefront changes in real time.
+- **Footer Settings:** Customize the footer description, social links, and copyright text.
+- **Live Preview:** See storefront changes instantly while editing.
 - **Responsive Preview:** Switch between desktop and mobile preview modes.
-- **Section Visibility:** Enable or disable Hero and Featured Products sections.
+- **Section Visibility:** Enable or disable the Hero and Featured Products sections.
+- **UI Animations:** Smooth transitions between editor tabs, animated storefront sections, and interactive hover effects.
 
-## Technologies Used
+## Tech Stack
 
 - Next.js
 - React
 - TypeScript
 - Tailwind CSS
+- shadcn/ui
+- Radix UI
+- Motion (formerly Framer Motion)
+
+## UI Component Libraries and Animations
+
+- **shadcn/ui:** Used for reusable interface components such as buttons, inputs, tabs, selects, switches, and checkboxes.
+- **Radix UI:** Provides accessible interaction primitives used by the UI component library.
+- **Motion:** Used to create smooth transitions, animated section visibility, navigation hover effects, and interactive product cards.
 
 ## Getting Started
 
-Follow these instructions to run the project locally.
-
-### 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
 git clone YOUR_GITHUB_REPOSITORY_URL
 ```
 
-### 2. Navigate to the Project Directory
+### 2. Navigate to the project directory
 
 ```bash
 cd qubegrid-theme-editor
 ```
 
-### 3. Install Dependencies
+### 3. Install dependencies
 
 ```bash
 npm install
 ```
 
-### 4. Start the Development Server
+### 4. Start the development server
 
 ```bash
 npm run dev
 ```
 
-### 5. Open in Browser
+### 5. Open the application
 
-Visit:
-
-http://localhost:3000
+Visit http://localhost:3000 in your browser.
 
 ## Project Structure
 
@@ -65,7 +69,6 @@ src/
 │   ├── globals.css
 │   ├── layout.tsx
 │   └── page.tsx
-│
 ├── components/
 │   ├── editor/
 │   │   ├── EditorDashboard.tsx
@@ -75,37 +78,33 @@ src/
 │   │   ├── HeroSettings.tsx
 │   │   ├── FeaturedProductsSettings.tsx
 │   │   └── FooterSettings.tsx
-│   │
-│   └── preview/
-│       └── PreviewPanel.tsx
-│
+│   ├── preview/
+│   │   └── PreviewPanel.tsx
+│   └── ui/
 ├── data/
 │   ├── defaultTheme.ts
 │   └── products.ts
-│
 └── types/
     └── theme.ts
 ```
 
-## Component Architecture
+## Component Architecture and State Management
 
-The application follows a component-based architecture that separates the customization interface, live preview, data, and TypeScript types.
+The application follows a component-based architecture.
 
-### 1. EditorDashboard
+### EditorDashboard
 
-`EditorDashboard.tsx` is the main parent component responsible for managing the application's state.
+`EditorDashboard` is the main parent component. It manages the application's shared state, including:
 
-It maintains three main pieces of state:
+- Theme settings
+- Active editor tab
+- Preview mode (desktop or mobile)
 
-- `theme`: Stores all storefront customization settings.
-- `activeTab`: Tracks the currently selected customization tab.
-- `previewMode`: Controls whether the preview displays desktop or mobile layout.
+It passes the relevant settings and update functions to the child components.
 
-It passes the relevant settings and update functions to child components through props.
+### Editor Components
 
-### 2. Editor Settings Components
-
-Each customization section has its own independent component:
+Each customization section has its own component:
 
 - `GeneralSettings`
 - `HeaderSettings`
@@ -113,34 +112,19 @@ Each customization section has its own independent component:
 - `FeaturedProductsSettings`
 - `FooterSettings`
 
-Each component receives two main props:
+These components receive their current settings through props and send updated values to the parent through callback functions.
 
-- `settings`: The current settings for that section.
-- `onUpdate`: A callback function used to send updated settings back to the parent component.
+### PreviewPanel
 
-This keeps each component focused on its own functionality.
+`PreviewPanel` receives the complete theme configuration and renders the storefront preview.
 
-### 3. PreviewPanel
+Whenever a setting changes, React updates the shared state, and the preview reflects the changes automatically.
 
-`PreviewPanel.tsx` receives the complete theme settings as a prop and renders the storefront.
+### State Management
 
-Whenever a user changes a setting, the updated state is passed to the preview component, allowing the storefront to update immediately without reloading the page.
+React's `useState` hook manages the theme configuration.
 
-### 4. State Management
-
-The project uses React's built-in `useState` hook for state management.
-
-The main theme state is managed in `EditorDashboard`, following a parent-to-child data flow.
-
-When a user modifies a setting:
-
-1. The child component calls its `onUpdate` callback.
-2. The parent component receives the updated settings.
-3. The parent updates the relevant section of the theme state.
-4. The updated theme is passed to `PreviewPanel`.
-5. React re-renders the preview with the latest values.
-
-The spread operator is used to preserve existing theme settings while updating only the relevant section.
+When a specific section is updated, the spread operator preserves the other sections.
 
 Example:
 
@@ -151,25 +135,23 @@ setTheme((previousTheme) => ({
 }));
 ```
 
-This ensures that updating the Hero section does not overwrite other theme settings.
+This updates the Hero settings without overwriting the other theme settings.
 
-### 5. Data and Type Definitions
+### Data and Type Definitions
 
-- `defaultTheme.ts` contains the initial storefront customization settings.
-- `products.ts` contains predefined mock product data.
-- `theme.ts` defines TypeScript interfaces for the application's settings and data structures.
+- `defaultTheme.ts`: Contains the initial theme configuration.
+- `products.ts`: Contains mock product data.
+- `theme.ts`: Defines TypeScript interfaces and types for the theme settings.
 
-These files help maintain consistent data structures and improve code organization.
+## Data Persistence
 
-## State Persistence
-
-The application currently uses React local state to manage customization changes. No backend or database is required.
-
-Customization changes are maintained in application state and reset when the page is refreshed.
+The application currently uses React state to manage theme settings. Changes are reflected in the live preview during the current session. Settings reset to their default values when the page is refreshed.
 
 ## Deployment
 
-**Live Demo:** [Live Link](https://qubegrid-beta.vercel.app/)
+- **GitHub Repository:** YOUR_GITHUB_REPOSITORY_URL
+- **Live Demo:** [Live Link](https://qubegrid-beta.vercel.app/)
 
----
-Built with Next.js, React, TypeScript, and Tailwind CSS.
+## Author
+
+Developed as a theme customization interface project using Next.js, React, TypeScript, and modern UI libraries.

@@ -1,22 +1,28 @@
-
 "use client";
 
 import type {
   FeaturedProductsSettings as FeaturedProductsSettingsType,
 } from "@/types/theme";
+
 import { products } from "@/data/products";
+import { Input } from "@/components/ui/input";
+import { Switch } from "@/components/ui/switch";
+import { Checkbox } from "@/components/ui/checkbox";
 
 interface FeaturedProductsSettingsProps {
   settings: FeaturedProductsSettingsType;
   onUpdate: (updatedSettings: FeaturedProductsSettingsType) => void;
 }
 
+
+
+
 export default function FeaturedProductsSettings({
   settings,
   onUpdate,
 }: FeaturedProductsSettingsProps) {
-  const inputClass =
-    "w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 outline-none focus:border-gray-900";
+
+
 
   return (
     <div className="space-y-5 pt-6">
@@ -27,7 +33,7 @@ export default function FeaturedProductsSettings({
           Section Heading
         </label>
 
-        <input
+        <Input
           type="text"
           value={settings.heading}
           onChange={(e) =>
@@ -37,7 +43,6 @@ export default function FeaturedProductsSettings({
             })
           }
           placeholder="Enter section heading"
-          className={inputClass}
         />
       </div>
 
@@ -47,7 +52,7 @@ export default function FeaturedProductsSettings({
           Number of Products
         </label>
 
-        <input
+        <Input
           type="number"
           min={1}
           max={12}
@@ -58,26 +63,27 @@ export default function FeaturedProductsSettings({
               productsToShow: Number(e.target.value),
             })
           }
-          className={inputClass}
         />
       </div>
 
       {/* Enable Featured Products */}
       <div className="flex items-center justify-between">
-        <label className="text-sm font-medium text-gray-700">
+        <label
+          htmlFor="featured-enabled"
+          className="text-sm font-medium text-gray-700"
+        >
           Enable Featured Products
         </label>
 
-        <input
-          type="checkbox"
+        <Switch
+          id="featured-enabled"
           checked={settings.enabled}
-          onChange={(e) =>
+          onCheckedChange={(checked) =>
             onUpdate({
               ...settings,
-              enabled: e.target.checked,
+              enabled: checked,
             })
           }
-          className="h-4 w-4 accent-blue-600"
         />
       </div>
 
@@ -93,11 +99,11 @@ export default function FeaturedProductsSettings({
               key={product.id}
               className="flex items-center gap-3 rounded-lg border border-gray-200 bg-white p-3"
             >
-              <input
-                type="checkbox"
+              <Checkbox
+                id={`product-${product.id}`}
                 checked={settings.selectedProductIds.includes(product.id)}
-                onChange={(e) => {
-                  const updatedProductIds = e.target.checked
+                onCheckedChange={(checked) => {
+                  const updatedProductIds = checked
                     ? [...settings.selectedProductIds, product.id]
                     : settings.selectedProductIds.filter(
                         (id) => id !== product.id
@@ -108,10 +114,12 @@ export default function FeaturedProductsSettings({
                     selectedProductIds: updatedProductIds,
                   });
                 }}
-                className="h-4 w-4 accent-blue-600"
               />
 
-              <div>
+              <label
+                htmlFor={`product-${product.id}`}
+                className="cursor-pointer"
+              >
                 <p className="text-sm font-medium text-gray-800">
                   {product.name}
                 </p>
@@ -119,11 +127,12 @@ export default function FeaturedProductsSettings({
                 <p className="text-sm text-gray-500">
                   ${product.price}
                 </p>
-              </div>
+              </label>
             </div>
           ))}
         </div>
       </div>
+
     </div>
   );
 }

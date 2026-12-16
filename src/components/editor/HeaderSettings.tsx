@@ -1,13 +1,23 @@
-
 "use client";
 
 import type { HeaderSettings as HeaderSettingsType } from "@/types/theme";
+import { Button } from "@/components/ui/button";
 
 interface HeaderSettingsProps {
   settings: HeaderSettingsType;
   onUpdate: (updatedSettings: HeaderSettingsType) => void;
 }
 
+const inputClass =
+  "w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 outline-none focus:border-gray-900";
+
+
+
+
+
+
+
+  
 export default function HeaderSettings({
   settings,
   onUpdate,
@@ -31,7 +41,7 @@ export default function HeaderSettings({
             })
           }
           placeholder="Enter your logo image URL"
-          className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 outline-none focus:border-gray-900"
+          className={inputClass}
         />
       </div>
 
@@ -60,7 +70,7 @@ export default function HeaderSettings({
                   ),
                 })
               }
-              className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400"
+              className={inputClass}
             />
 
             {/* Navigation URL */}
@@ -79,13 +89,15 @@ export default function HeaderSettings({
                   ),
                 })
               }
-              className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400"
+              className={inputClass}
             />
 
             {/* Remove Navigation Item */}
-            <button
+            <Button
               type="button"
-              className="col-span-2 text-left text-sm text-red-600 hover:text-red-800"
+              variant="destructive"
+              size="sm"
+              className="col-span-2 w-fit"
               onClick={() =>
                 onUpdate({
                   ...settings,
@@ -96,13 +108,14 @@ export default function HeaderSettings({
               }
             >
               Remove
-            </button>
+            </Button>
           </div>
         ))}
 
         {/* Add Navigation Item */}
-        <button
+        <Button
           type="button"
+          variant="outline"
           onClick={() =>
             onUpdate({
               ...settings,
@@ -112,10 +125,9 @@ export default function HeaderSettings({
               ],
             })
           }
-          className="rounded-lg bg-gray-900 px-4 py-2 text-sm text-white hover:bg-gray-700"
         >
           + Add Navigation Item
-        </button>
+        </Button>
       </div>
 
       {/* Announcement Bar Toggle */}
@@ -133,13 +145,13 @@ export default function HeaderSettings({
               announceBarEnabled: e.target.checked,
             })
           }
-          className="h-4 w-4"
+          className="h-4 w-4 accent-gray-900"
         />
       </div>
 
       {/* Announcement Text */}
       <div>
-        <label className="mb-2 block font-semibold font-lg text-gray-900">
+        <label className="mb-2 block text-sm font-medium text-gray-900">
           Announcement Text
         </label>
 
@@ -153,7 +165,7 @@ export default function HeaderSettings({
             })
           }
           placeholder="Enter announcement text"
-          className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-500 placeholder:text-gray-400"
+          className={inputClass}
         />
       </div>
 

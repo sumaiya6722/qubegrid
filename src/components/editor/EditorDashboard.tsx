@@ -1,14 +1,14 @@
 "use client";
 
 import { useState } from "react";
-
+import { AnimatePresence, motion } from "motion/react";
 import EditorTabs, { type EditorTab } from "./EditorTabs";
 import GeneralSettings from "./GeneralSettings";
 import PreviewPanel from "../preview/PreviewPanel";
 import HeaderSettings from "./HeaderSettings";
 
 import { defaultTheme } from "@/data/defaultTheme";
-import type { FeaturedProductsSettings as FeaturedProductsSettingsType, ThemeSettings, GeneralSettings as GeneralSettingsType, HeaderSettings as HeaderSettingsType, HeroSettings as HeroSettingsType, FooterSettings as FooterSettingsType} from "@/types/theme";
+import type { FeaturedProductsSettings as FeaturedProductsSettingsType, ThemeSettings, GeneralSettings as GeneralSettingsType, HeaderSettings as HeaderSettingsType, HeroSettings as HeroSettingsType, FooterSettings as FooterSettingsType } from "@/types/theme";
 import HeroSettings from "./HeroSettings";
 import FeaturedProductsSettings from "./FeaturedProductsSettings";
 import FooterSettings from "./FooterSettings";
@@ -57,8 +57,8 @@ export default function EditorDashboard() {
   }
 
 
-  const handleFooterUpdate = (updatedSettings:FooterSettingsType) => {
-    setTheme((previousTheme)=> ({...previousTheme,footer:updatedSettings}))
+  const handleFooterUpdate = (updatedSettings: FooterSettingsType) => {
+    setTheme((previousTheme) => ({ ...previousTheme, footer: updatedSettings }))
   }
 
 
@@ -101,39 +101,49 @@ export default function EditorDashboard() {
             onTabChange={setActiveTab}
           />
 
-          <div>
-            {activeTab === "General" && (
-              <GeneralSettings
-                settings={theme.general}
-                onUpdate={handleGeneralUpdate}
-              />
-            )}
 
-            {activeTab === 'Header' && (
-              <HeaderSettings
-                settings={theme.header}
-                onUpdate={handleHeaderUpdate}></HeaderSettings>
-            )}
+ {/* settings details display */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeTab}
+              className="mt-20"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.2 }}
+            >
+              {activeTab === "General" && (
+                <GeneralSettings
+                  settings={theme.general}
+                  onUpdate={handleGeneralUpdate}
+                />
+              )}
 
-
-            {activeTab === "Hero Section" && (
-              <HeroSettings settings={theme.hero} onUpdate={handleHeroUpdate}></HeroSettings>
-            )}
-
-
-
-
-            {activeTab === 'Featured Products' && (
-              <FeaturedProductsSettings settings={theme.featuredProducts} onUpdate={handleFeaturedProductsUpdate}></FeaturedProductsSettings>
-            )}
+              {activeTab === 'Header' && (
+                <HeaderSettings
+                  settings={theme.header}
+                  onUpdate={handleHeaderUpdate}></HeaderSettings>
+              )}
 
 
-            {activeTab === 'Footer' && (
-              <FooterSettings settings={theme.footer} onUpdate={handleFooterUpdate}></FooterSettings>
-            )}
+              {activeTab === "Hero Section" && (
+                <HeroSettings settings={theme.hero} onUpdate={handleHeroUpdate}></HeroSettings>
+              )}
 
 
-            {/* {activeTab !== ('General') && (
+
+
+              {activeTab === 'Featured Products' && (
+                <FeaturedProductsSettings settings={theme.featuredProducts} onUpdate={handleFeaturedProductsUpdate}></FeaturedProductsSettings>
+              )}
+
+
+              {activeTab === 'Footer' && (
+                <FooterSettings settings={theme.footer} onUpdate={handleFooterUpdate}></FooterSettings>
+              )}
+
+
+              {/* {activeTab !== ('General') && (
               <div className="py-6">
                 <h3 className="font-semibold text-gray-800">
                   {activeTab} Settings
@@ -143,7 +153,8 @@ export default function EditorDashboard() {
                 </p>
               </div>
             )} */}
-          </div>
+            </motion.div>
+          </AnimatePresence>
 
         </section>
 

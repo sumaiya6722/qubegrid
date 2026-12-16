@@ -3,6 +3,10 @@
 
 import type { HeroSettings as HeroSettingsType } from "@/types/theme";
 
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Switch } from "@/components/ui/switch";
+
 interface HeroSettingsProps {
   settings: HeroSettingsType;
   onUpdate: (updatedSettings: HeroSettingsType) => void;
@@ -12,9 +16,6 @@ export default function HeroSettings({
   settings,
   onUpdate,
 }: HeroSettingsProps) {
-  const inputClass =
-    "w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 outline-none focus:border-gray-900";
-
   return (
     <div className="mt-7 flex flex-col space-y-4">
 
@@ -24,7 +25,7 @@ export default function HeroSettings({
           Hero Heading
         </label>
 
-        <input
+        <Input
           type="text"
           value={settings.heading}
           onChange={(e) =>
@@ -34,7 +35,6 @@ export default function HeroSettings({
             })
           }
           placeholder="Enter hero heading"
-          className={inputClass}
         />
       </div>
 
@@ -44,7 +44,7 @@ export default function HeroSettings({
           Hero Subheading
         </label>
 
-        <textarea
+        <Textarea
           value={settings.subheading}
           onChange={(e) =>
             onUpdate({
@@ -54,7 +54,6 @@ export default function HeroSettings({
           }
           placeholder="Enter hero subheading"
           rows={3}
-          className={inputClass}
         />
       </div>
 
@@ -64,7 +63,7 @@ export default function HeroSettings({
           Background Image URL
         </label>
 
-        <input
+        <Input
           type="text"
           value={settings.backgroundImageUrl}
           onChange={(e) =>
@@ -74,7 +73,6 @@ export default function HeroSettings({
             })
           }
           placeholder="Enter background image URL"
-          className={inputClass}
         />
       </div>
 
@@ -84,7 +82,7 @@ export default function HeroSettings({
           Button Text
         </label>
 
-        <input
+        <Input
           type="text"
           value={settings.buttonText}
           onChange={(e) =>
@@ -94,7 +92,6 @@ export default function HeroSettings({
             })
           }
           placeholder="Enter button text"
-          className={inputClass}
         />
       </div>
 
@@ -104,7 +101,7 @@ export default function HeroSettings({
           Button URL
         </label>
 
-        <input
+        <Input
           type="text"
           value={settings.buttonUrl}
           onChange={(e) =>
@@ -114,28 +111,30 @@ export default function HeroSettings({
             })
           }
           placeholder="Enter button URL"
-          className={inputClass}
         />
       </div>
 
       {/* Enable Hero Section */}
       <div className="flex items-center justify-between">
-        <label className="text-sm font-medium text-gray-700">
+        <label
+          htmlFor="hero-enabled"
+          className="text-sm font-medium text-gray-700"
+        >
           Enable Hero Section
         </label>
 
-        <input
-          type="checkbox"
+        <Switch
+          id="hero-enabled"
           checked={settings.enabled}
-          onChange={(e) =>
+          onCheckedChange={(checked) =>
             onUpdate({
               ...settings,
-              enabled: e.target.checked,
+              enabled: checked,
             })
           }
-          className="h-4 w-4 accent-gray-900"
         />
       </div>
+
     </div>
   );
 }
