@@ -5,6 +5,13 @@ import type { CSSProperties } from "react";
 import { products } from "@/data/products";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
+import {
+  FaInstagram,
+  FaFacebook,
+  FaPinterest,
+  FaTiktok,
+} from "react-icons/fa";
+
 
 
 interface PreviewPanelProps {
@@ -22,6 +29,8 @@ export default function PreviewPanel({
   onPreviewModeChange,
   theme,
 }: PreviewPanelProps) {
+
+
   const storefrontStyles = {
     "--primary": theme.general.primaryColor,
     "--secondary": theme.general.secondaryColor,
@@ -77,29 +86,51 @@ export default function PreviewPanel({
 
         {/* Animated storefront */}
         <motion.div
+          layout
+          layoutRoot
           style={storefrontStyles}
-          className="min-h-112.5 overflow-hidden rounded-xl bg-secondary shadow-sm"
-          initial={{ opacity: 0, y: 15 }}
+          className="min-h-125 flex-none overflow-hidden rounded-xl bg-secondary shadow-sm"
+          initial={false}
           animate={{
+            width: previewMode === "mobile" ? "350px" : "100%",
+            height: 'auto',
             opacity: 1,
-            y: 0,
-            width: previewMode === "mobile" ? "280px" : "100%",
           }}
-          transition={{ duration: 0.5, ease: "easeInOut" }}
+          transition={{
+            width: {
+              duration: 0.7,
+              ease: [0.22, 1, 0.36, 1],
+            },
+            height: {
+              duration: 0.5,
+              ease: [0.22, 1, 0.36, 1],
+            },
+            opacity: {
+              duration: 0.3,
+            },
+          }}
         >
           {/* Store header */}
           <header className="border-b border-gray-200/50 p-5">
-            {theme.header.announceBarEnabled && (
-              <div
-                className="mb-4 rounded-md px-4 py-2 text-center text-sm"
-                style={{
-                  backgroundColor: "var(--primary)",
-                  color: "var(--secondary)",
-                }}
-              >
-                {theme.header.announceBarText}
-              </div>
-            )}
+            <AnimatePresence initial={false}>
+              {theme.header.announceBarEnabled && (
+                <motion.div
+                  key="announcement-bar"
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: "auto" }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.3, ease: "easeInOut" }}
+                  className="overflow-hidden"
+                >
+                  <div
+                    className="py-2 rounded-sm mb-2 text-center text-sm text-white"
+                    style={{ backgroundColor: "var(--primary)" }}
+                  >
+                    {theme.header.announceBarText}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
 
             {/* Store Logo / Name */}
             <div className="flex items-center justify-between">
@@ -110,6 +141,7 @@ export default function PreviewPanel({
                   width={120}
                   height={40}
                   className="h-10 w-auto object-contain"
+
                 />
               ) : (
                 <h1 className="text-xl font-bold">
@@ -138,13 +170,14 @@ export default function PreviewPanel({
           {/* Hero Section */}
 
           <AnimatePresence initial={false}>
-            {theme.hero.enabled && (
+            {theme.hero.enabled ? (
               <motion.section
+                layout
                 key="hero-section"
                 initial={false}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.3 }}
+                transition={{ duration: 0.5 }}
                 className="overflow-hidden"
               >
                 <div
@@ -177,6 +210,8 @@ export default function PreviewPanel({
                   </motion.a>
                 </div>
               </motion.section>
+            ) : (
+              <h3 className="px-8 py-20"></h3>
             )}
           </AnimatePresence>
 
@@ -187,6 +222,7 @@ export default function PreviewPanel({
           <AnimatePresence>
             {theme.featuredProducts.enabled && (
               <motion.section
+                layout
                 key="featured-products"
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: "auto" }}
@@ -195,9 +231,10 @@ export default function PreviewPanel({
                 className="overflow-hidden"
               >
                 <section className="px-8 py-12">
-                  <h2 className="mb-8 text-center text-2xl font-bold text-gray-900">
+                  {selectedProducts.length !== 0 ? <h2 className="mb-8 text-center text-2xl font-bold text-gray-900">
                     {theme.featuredProducts.heading}
-                  </h2>
+                  </h2> : <h2 className="text-lg text-center">Featured Products will appear....</h2>}
+
 
                   <div className="grid grid-cols-2 gap-6">
                     {selectedProducts.map((product) => (
@@ -242,26 +279,48 @@ export default function PreviewPanel({
 
 
           {/* Footer */}
-          <footer className="px-8 py-10 text-center">
-            <p className="mb-4 text-gray-600">
+          <footer className="px-8 py-10 text-center" style={{ backgroundColor: "var(--primary)", color: "var(--secondary)" }}>
+            <p className="mb-4">
               {theme.footer.description}
             </p>
 
-            <div className="mb-4 flex justify-center gap-4">
-              {theme.footer.socialLinks.map((link, index) => (
-                <a
-                  key={index}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm text-gray-700 underline"
-                >
-                  {link.platform}
-                </a>
-              ))}
+            <div className="mt-6 flex items-center justify-center gap-6">
+              {theme.footer.socialLinks.map((link, index) => {
+                const platform = link.platform.toLowerCase();
+
+                const Icon =
+                  platform === "instagram"
+                    ? FaInstagram
+                    : platform === "facebook"
+                      ? FaFacebook
+                      : platform === "pinterest"
+                        ? FaPinterest
+                        : platform === "tiktok"
+                          ? FaTiktok
+                          : null;
+
+                if (!Icon) return null;
+
+                return (
+                  <motion.a
+                    key={index}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={link.platform}
+                    className="text-xl"
+                    style={{ color: "var(--secondary)" }}
+                    whileHover={{ y: -4, scale: 1.15 }}
+                    whileTap={{ scale: 0.9 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <Icon size={22} />
+                  </motion.a>
+                );
+              })}
             </div>
 
-            <p className="text-sm text-gray-500">
+            <p className="text-sm mt-3">
               {theme.footer.copyrightText}
             </p>
           </footer>

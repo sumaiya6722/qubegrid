@@ -1,4 +1,3 @@
-
 "use client";
 
 import {
@@ -27,10 +26,19 @@ const tabs: EditorTab[] = [
   "Footer",
 ];
 
+
+
+
+
+
+
 export default function EditorTabs({
   activeTab,
   onTabChange,
 }: EditorTabsProps) {
+
+
+
   return (
     <Tabs
       value={activeTab}

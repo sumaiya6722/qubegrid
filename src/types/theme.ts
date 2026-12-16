@@ -1,4 +1,4 @@
-type FontFamily = "Arial" | "Georgia" | "Inter" | "Roboto";
+export type FontFamily = "Arial" | "Outfit" | "Lora" | "Manrope";
 
 
 export interface GeneralSettings {

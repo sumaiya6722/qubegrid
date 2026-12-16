@@ -1,4 +1,3 @@
-
 "use client";
 
 import type { GeneralSettings as GeneralSettingsType } from "@/types/theme";
@@ -17,10 +16,18 @@ interface GeneralSettingsProps {
   onUpdate: (updatedSettings: GeneralSettingsType) => void;
 }
 
+
+
+
+
+
+
+
 export default function GeneralSettings({
   settings,
   onUpdate,
 }: GeneralSettingsProps) {
+
   return (
     <div className="space-y-5 pt-6">
 
@@ -114,9 +121,9 @@ export default function GeneralSettings({
 
           <SelectContent>
             <SelectItem value="Arial">Arial</SelectItem>
-            <SelectItem value="Georgia">Georgia</SelectItem>
-            <SelectItem value="Inter">Inter</SelectItem>
-            <SelectItem value="Roboto">Roboto</SelectItem>
+            <SelectItem value="Outfit">Outfit</SelectItem>
+            <SelectItem value="Lora">Lora</SelectItem>
+            <SelectItem value="Manrope">Manrope</SelectItem>
           </SelectContent>
         </Select>
       </div>

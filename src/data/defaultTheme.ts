@@ -3,9 +3,9 @@ import type { ThemeSettings } from "@/types/theme";
 
 export const defaultTheme: ThemeSettings = {
   general: {
-    storeName: "Maison",
-    primaryColor: "#252525",
-    secondaryColor: "#F5F1EA",
+    storeName: "Cartiva",
+    primaryColor: "#713F48",
+    secondaryColor: "#D9DDDA",
     font: "Arial",
   },
 
@@ -17,7 +17,7 @@ export const defaultTheme: ThemeSettings = {
       { label: "About", url: "/about" },
     ],
     announceBarEnabled: true,
-    announceBarText: "Free shipping on orders over $100",
+    announceBarText: "Free shipping on orders over $80",
   },
 
   hero: {
@@ -56,6 +56,6 @@ export const defaultTheme: ThemeSettings = {
         url: "https://www.tiktok.com/@yourstore",
       },
     ],
-    copyrightText: "© 2026 Maison. All rights reserved.",
+    copyrightText: "© 2026 Cartiva. All rights reserved.",
   },
 };
